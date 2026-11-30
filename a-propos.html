@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>À propos — Antoine Hauss</title>
+<meta name="description" content="Portfolio d'Antoine Hauss, ingénieur conception mécanique.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,400;1,500&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+img{display:block;max-width:100%}
+a{color:inherit}
+ul,ol{list-style:none}
+figure{position:relative;overflow:hidden}
+figure img{width:100%;height:100%;object-fit:cover}
+figure.cad{background:#1d1d22}
+figure.cad img{object-fit:contain}
+figcaption{position:absolute;left:8px;top:8px;font-size:12px;padding:2px 8px}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.brand{white-space:nowrap}
+@media(max-width:600px){.top .wrap,header.top{flex-wrap:wrap;height:auto!important;padding-top:12px!important;padding-bottom:12px!important;row-gap:6px} .top nav{gap:16px;font-size:14px}}
+
+:root{--bg:#141518;--bg2:#1c1d21;--ink:#efede8;--mut:#a3a19b;--line:#2c2d32;--acc:#e0b27a}
+body{background:var(--bg);color:var(--ink);font:16.5px/1.7 "Source Sans 3",system-ui,sans-serif}
+h1,h2,blockquote,.brand{font-family:"Playfair Display",Georgia,serif;font-weight:500}
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:22px max(5vw,20px);position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(8px)}
+.brand{font-size:21px;text-decoration:none}
+nav{display:flex;gap:24px;flex-wrap:wrap}nav a{text-decoration:none;color:var(--mut)}nav a:hover,nav a.on{color:var(--ink)}
+.hero{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:min(82vh,760px);border-bottom:1px solid var(--line)}
+.hero .plan{background:#f3f1ec}
+.hero .plan img{object-fit:contain;mix-blend-mode:multiply;padding:clamp(12px,3vw,40px)}
+.hero .side{display:flex;flex-direction:column;justify-content:center;gap:28px;padding:clamp(32px,6vw,96px)}
+.hero h1{font-size:clamp(36px,4.6vw,64px);line-height:1.05;text-wrap:balance}
+.hero .who{display:flex;gap:20px;align-items:center}
+.hero .who figure{width:96px;height:96px;border-radius:50%;flex:none}
+.hero .who b{display:block;font-weight:600}.hero .who span{color:var(--mut)}
+.hero .note a{color:var(--acc);text-underline-offset:4px}
+.proj{padding:clamp(64px,9vw,128px) max(5vw,20px);border-bottom:1px solid var(--line);scroll-margin-top:70px}
+.proj .head{max-width:1200px;margin:0 auto 36px;display:flex;align-items:baseline;gap:20px}
+.proj .num{font-family:"Playfair Display",serif;font-style:italic;color:var(--acc);font-size:22px}
+.proj h2{font-size:clamp(30px,3.8vw,52px);line-height:1.08;text-wrap:balance}
+.proj .body{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:clamp(24px,4vw,64px);align-items:start}
+.proj:nth-of-type(even) .body{grid-template-columns:minmax(0,4fr) minmax(0,7fr)}
+.proj:nth-of-type(even) .media{order:2}
+.txt p{margin-bottom:12px;color:#d8d6d0}
+.txt .lt{margin-top:22px;color:var(--acc);font-weight:600}
+.txt ul li{padding:6px 0 6px 18px;position:relative}
+.txt ul li::before{content:"";position:absolute;left:0;top:16px;width:8px;height:1px;background:var(--acc)}
+.media{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+.media figure{grid-column:span 3;aspect-ratio:4/3;border-radius:6px}
+.media figure:first-child{grid-column:1/-1;aspect-ratio:16/10}
+.media figure:nth-child(n+2):nth-last-child(n+3),.media figure:nth-child(n+2):nth-last-child(n+3)~figure{grid-column:span 2}
+.media figure:nth-child(2):last-child{grid-column:1/-1}
+figcaption{background:rgba(20,21,24,.8);color:var(--ink);border-radius:4px}
+.contact{padding:clamp(64px,9vw,128px) max(5vw,20px);text-align:center;scroll-margin-top:70px}
+.contact h2{font-size:clamp(32px,4vw,56px);margin-bottom:28px}
+.contact .links{display:flex;flex-wrap:wrap;justify-content:center;gap:14px 36px;font-size:19px}
+.contact .links a{text-decoration-color:var(--acc);text-underline-offset:5px}
+footer{padding:28px;text-align:center;color:var(--mut);font-size:14px;border-top:1px solid var(--line)}
+/* à propos */
+.about{max-width:1200px;margin:0 auto;padding:clamp(40px,7vw,104px) max(5vw,20px);display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:clamp(28px,6vw,96px)}
+.about aside figure{aspect-ratio:3/4;border-radius:6px}
+.about blockquote{margin-top:28px;font-size:23px;line-height:1.35;font-style:italic}
+.about blockquote cite{display:block;margin-top:10px;font:400 16px "Source Sans 3",sans-serif;color:var(--mut)}
+.about h1{font-size:clamp(36px,4.4vw,60px);line-height:1.05;margin-bottom:28px}
+.about .bio p{margin-bottom:16px;color:#d8d6d0;max-width:66ch}
+.xp{background:var(--bg2);padding:clamp(56px,8vw,112px) max(5vw,20px)}
+.xp h2{max-width:1200px;margin:0 auto 36px;font-size:clamp(30px,3.6vw,48px)}
+.exp{max-width:1200px;margin:0 auto;border-left:1px solid #3a3b41;padding-left:28px}
+.exp li{position:relative;padding:0 0 40px;display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:24px}
+.exp li::before{content:"";position:absolute;left:-33px;top:9px;width:9px;height:9px;border-radius:50%;background:var(--acc)}
+.exp .date{color:var(--acc)}
+.exp .org{font-family:"Playfair Display",serif;font-size:22px;line-height:1.25}.exp .sub{color:var(--ink)}.exp .desc{color:var(--mut);margin-top:6px;max-width:70ch}
+@media(max-width:860px){.hero,.proj .body,.proj:nth-of-type(even) .body,.about{grid-template-columns:minmax(0,1fr)}.hero .plan{aspect-ratio:878/700}.proj:nth-of-type(even) .media{order:0}.exp li{grid-template-columns:minmax(0,1fr);gap:4px}.about aside{max-width:320px}}
+
+figure.cadw{background:#fff}figure.cadw img{object-fit:contain;padding:4%}
+.label{font-size:14px;letter-spacing:.02em;color:var(--acc)}
+.group-head{max-width:1200px;margin:0 auto;padding:clamp(56px,8vw,112px) max(5vw,20px) 0;display:flex;align-items:baseline;gap:18px;flex-wrap:wrap}
+.group-head h2{font-size:clamp(28px,3.2vw,42px)}
+.group-head span{color:var(--mut)}
+
+:root{--bg:#121316;--bg2:#1a1b1f;--acc:#d9a86c}
+.contact .phone{display:none}
+.toc{max-width:1240px;margin:0 auto;padding:0 max(5vw,20px) clamp(40px,6vw,80px)}
+.toc .group-head{padding-left:0;padding-right:0;padding-bottom:22px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:clamp(14px,2vw,24px)}
+.card{display:flex;flex-direction:column;justify-content:flex-start;align-self:start;width:100%;text-align:left;background:none;border:0;color:inherit;font:inherit;cursor:pointer;padding:0}
+.card figure{aspect-ratio:4/3;border-radius:8px;transition:transform .3s,box-shadow .3s}
+.card:hover figure,.card:focus-visible figure{transform:translateY(-4px);box-shadow:0 14px 30px rgba(0,0,0,.45)}
+.card:focus-visible{outline:2px solid var(--acc);outline-offset:6px;border-radius:8px}
+.card .meta{display:flex;justify-content:space-between;gap:12px;margin-top:12px}
+.card b{font:500 19px/1.25 "Playfair Display",serif}
+.card .n{font:italic 400 16px "Playfair Display",serif;color:var(--acc)}
+.card small{display:block;color:var(--mut);font-size:13.5px;margin-top:4px}
+.card .more{display:inline-block;margin-top:8px;font-size:14px;color:var(--acc);opacity:0;transform:translateX(-4px);transition:.25s}
+.card:hover .more,.card:focus-visible .more{opacity:1;transform:none}
+
+/* fenêtre projet */
+.modal{position:fixed;inset:0;z-index:50;display:none;align-items:center;justify-content:center;padding:clamp(0px,3vw,40px)}
+.modal.open{display:flex}
+.modal .veil{position:absolute;inset:0;background:rgba(6,7,9,.78);backdrop-filter:blur(4px)}
+.sheet{position:relative;width:min(1180px,100%);height:min(780px,100%);grid-template-rows:minmax(0,1fr);background:var(--bg2);border:1px solid #2c2d33;border-radius:12px;display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.6);animation:pop .28s ease}
+@keyframes pop{from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:none}}
+.sheet .gal{background:#0d0e10;display:flex;flex-direction:column;min-height:0}
+.sheet .main{position:relative;flex:1;min-height:320px}
+.sheet .main figure{position:absolute;inset:0}
+.sheet .main figure img{object-fit:contain}
+.sheet .main figure.cadw{background:#fff}
+.sheet .main .arr{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;border:0;background:rgba(18,19,22,.75);color:#fff;font-size:20px;cursor:pointer}
+.sheet .main .arr.l{left:12px}.sheet .main .arr.r{right:12px}
+.sheet .main .count{position:absolute;right:14px;bottom:12px;background:rgba(18,19,22,.75);padding:2px 10px;border-radius:20px;font-size:13px}
+.thumbs{display:flex;gap:8px;padding:10px;overflow-x:auto;background:#0d0e10}
+.thumbs button{flex:none;width:76px;height:58px;padding:0;border:2px solid transparent;border-radius:6px;overflow:hidden;cursor:pointer;background:#1d1d22;opacity:.6}
+.thumbs button.on{border-color:var(--acc);opacity:1}
+.thumbs button img{width:100%;height:100%;object-fit:cover}
+.sheet .info{overflow-y:auto;padding:clamp(24px,3vw,40px);display:flex;flex-direction:column}
+.sheet .info h2{font-size:clamp(28px,2.8vw,40px);line-height:1.08;margin:8px 0 20px;text-wrap:balance}
+.sheet .info .txt{flex:1}
+.sheet .foot{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:28px;padding-top:18px;border-top:1px solid #2c2d33}
+.sheet .foot button{display:flex;flex-direction:column;gap:4px;background:none;border:1px solid #3a3b42;color:var(--ink);border-radius:10px;padding:12px 14px;font:inherit;cursor:pointer;min-height:72px;text-align:left;transition:border-color .2s,background .2s}
+.sheet .foot button:hover,.sheet .foot button:focus-visible{border-color:var(--acc);background:rgba(217,168,108,.06)}
+.sheet .foot .nx{text-align:right;align-items:flex-end}
+.sheet .foot .k{font-size:12.5px;color:var(--acc);white-space:nowrap}
+.sheet .foot .t{font:500 15.5px/1.3 "Playfair Display",serif;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.sheet .x{position:absolute;top:12px;right:12px;z-index:2;width:44px;height:44px;border-radius:50%;border:0;background:rgba(18,19,22,.85);color:#fff;font-size:22px;cursor:pointer}
+body.lock{overflow:hidden}
+@media(max-width:860px){
+ .modal{padding:0}
+ .sheet{grid-template-columns:minmax(0,1fr);height:100%;grid-template-rows:none;border-radius:0;overflow-y:auto;display:block}
+ .sheet .main{height:56vw;min-height:240px}
+ .sheet .info{overflow:visible}
+}
+@media(prefers-reduced-motion:reduce){.sheet{animation:none}.card figure,.card .more{transition:none}}
+</style>
+</head>
+<body>
+<header class="top">
+<a class="brand" href="index.html">Antoine Hauss</a>
+<nav><a href="index.html#pro">Projets</a><a href="a-propos.html" class="on">À propos de moi</a><a href="#contact">Contact</a></nav>
+</header><main><section class="about">
+  <aside><figure class=""><img src="portrait.jpg" alt="" loading="lazy"></figure><blockquote>"La passion est un moteur dont personne ne mesure la puissance."<cite>-Pierre Aspelag</cite></blockquote></aside>
+  <div><h1>À propos de moi</h1><div class="bio"><p>Je m&#x27;appelle Antoine Hauss, j&#x27;ai 24 ans et je suis diplômé de l&#x27;Université de Technologie de Belfort-Montbéliard (UTBM), en spécialité mécanique et conception.</p><p>Mon parcours a débuté au Lycée Militaire d&#x27;Autun, où j&#x27;ai découvert ma passion pour la conception à travers la spécialité Sciences de l&#x27;Ingénieur. Cette première immersion dans l&#x27;univers technique m&#x27;a donné envie d&#x27;approfondir mes compétences.</p><p>J&#x27;ai ensuite poursuivi mes études à l&#x27;IUT Nancy-Brabois, où j&#x27;ai obtenu un DUT en Génie Mécanique et Productique. Ces deux années m&#x27;ont permis de développer une solide compréhension des réalités du monde industriel et de confirmer mon orientation vers la mécanique.</p><p>Au sein de l&#x27;UTBM, j&#x27;ai consolidé mes connaissances en mécanique, en méthode de fabrication en CAO ainsi qu&#x27;en gestion de projet grâce à de nombreux projets. Cette formation, orientée vers l&#x27;ingénierie de terrain, m&#x27;a permis d&#x27;acquérir une méthodologie rigoureuse tout en développant mes compétences techniques.</p><p>Passionné par l&#x27;automobile, l&#x27;horlogerie, le sport et la conception en général, j&#x27;aime concevoir et réaliser des projets personnels qu&#x27;ils soient mécaniques ou autres. Ces projets sont pour moi un moyen d&#x27;apprendre de manière concrète, de relever des défis techniques et de donner vie à mes idées.</p><p>En tant qu&#x27;ingénieur, je suis animé par la volonté de comprendre, d&#x27;optimiser et d&#x27;innover. Mon sens de l&#x27;engagement et ma détermination me poussent à toujours donner le meilleur de moi-même pour atteindre mes objectifs, tout en continuant à apprendre.</p><p>Je suis convaincu que la curiosité, l&#x27;autonomie et la passion sont les clés d&#x27;un ingénieur épanoui et performant.</p></div></div>
+</section>
+<section class="xp"><h2>Expériences professionnelles</h2><ol class="exp"><li><p class="date">Septembre 2025- En cours :</p><div><p class="org">Bee engineering , Lyon</p><p class="sub">Consultant chez Prodeval, Valence</p><p class="desc">Consultant Ingénieur conception mécanique chez Prodeval, en charge de la conception mécanique de systèmes de filtration de biogaz à partir de documents process, avec modélisation 3D et mises en plan sous SolidWorks via le module routing.</p></div></li><li><p class="date">Février 2024-Juillet 2025 :</p><div><p class="org">XAP Technology, Nîmes</p><p class="desc">Chef de projet rétrofit Peugeot 205 : Sélection des composants (moteur, contrôleur, batterie, BMS), conception CAO, intégration mécanique et électrique, gestion de l&#x27;encombrement et des interfaces véhicule.</p></div></li><li><p class="date">Septembre 2023-Fevrier 2024 :</p><div><p class="org">ID-Product, Toulouse</p><p class="desc">Stage d&#x27;assistant ingénieur : chargé de projet, de la conception (SolidWorks) et de la fabrication d&#x27;un système de mise sous pression de film décor et assistant sur différent sujets annexes.</p></div></li><li><p class="date">Juin 2022-Juillet 2022 :</p><div><p class="org">Valtris, Baleycourt</p><p class="desc">Intérim service logistique : chargé du dépotage de camion de matières premières ainsi que de l&#x27;enfûtage de produit fini.</p></div></li><li><p class="date">Avril 2022-Juin 2022 :</p><div><p class="org">Base aérienne 133 Nancy-Ochey</p><p class="desc">Stage de fin d&#x27;études : chargé du développement, de la conception et de la fabrication d&#x27;un système mécanosoudée pour la maintenance opérationnel.</p></div></li><li><p class="date">Septembre 2020- juin 2022 :</p><div><p class="org">Département Génie mécanique et productique, Nancy</p><p class="desc">Action de communication pour le département GMP dans les forums étudiants. Présentation de mon département d&#x27;étude dans différent salon de l&#x27;étudiant comme Oriaction. Participation au porte ouverte.</p></div></li></ol></section><section class="contact" id="contact"><h2>Contact</h2><div class="links"><a href="mailto:ahauss51@gmail.com">ahauss51@gmail.com</a><a href="tel:+33633171857">+33 6 33 17 18 57</a><a href="https://www.linkedin.com/feed/" target="_blank" rel="noopener">LinkedIn</a></div><p class="phone">+33 6 33 17 18 57 · ahauss51@gmail.com</p></section></main><footer>© 2026 Antoine Hauss</footer>
+</body>
+</html>
