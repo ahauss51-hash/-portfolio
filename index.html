@@ -131,19 +131,19 @@ body.lock{overflow:hidden}
 .hero{display:block;min-height:0;height:auto;border-bottom:1px solid var(--line);position:relative;overflow:hidden;
  background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:40px 40px}
 .hero::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 30% 40%,transparent 30%,var(--bg) 85%);pointer-events:none}
-.hero .in{position:relative;z-index:1;max-width:1440px;margin:0 auto;padding:clamp(56px,8vw,120px) max(5vw,20px) clamp(40px,5vw,64px);display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:clamp(32px,6vw,96px);align-items:center}
-.hero h1{font-size:clamp(38px,4.4vw,76px);line-height:1.04;text-wrap:balance}
-.hero .sub{font-size:clamp(18px,1.5vw,23px);color:#d8d6d0;max-width:44ch;margin-top:24px}
-.hero .actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
-.hero .ph{position:relative;justify-self:end;width:min(430px,100%)}
+.hero .in{position:relative;z-index:1;max-width:1440px;margin:0 auto;padding:clamp(48px,7vw,104px) max(5vw,20px) clamp(40px,5vw,64px);display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:clamp(32px,5vw,80px);row-gap:clamp(24px,3vw,40px);align-items:start}
+.hero h1{grid-column:1;align-self:end;font-size:clamp(30px,3.5vw,62px);white-space:nowrap;line-height:1.08;letter-spacing:-.01em}
+.hero h1 span{display:block}
+.hero .txt{grid-column:1;align-self:start}
+.hero .sub{font-size:clamp(18px,1.6vw,24px);color:#d8d6d0;max-width:52ch;line-height:1.55}
+.hero .actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.hero .ph{grid-column:2;grid-row:1/3;align-self:center;width:clamp(220px,22vw,340px)}
 .hero .ph figure{aspect-ratio:4/5;border-radius:10px;border:1px solid #2c2d33}
-.hero .ph .cote{position:absolute;left:0;right:0;bottom:-30px;display:flex;align-items:center;gap:10px;font-size:13px;color:var(--mut)}
-.hero .ph .cote::before,.hero .ph .cote::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--acc),var(--acc)) center/100% 1px no-repeat;opacity:.6}
 .facts{position:relative;z-index:1;max-width:1440px;margin:0 auto;padding:0 max(5vw,20px) clamp(40px,6vw,64px);display:flex;flex-wrap:wrap;gap:12px 40px}
 .facts div{border-left:2px solid var(--acc);padding-left:14px}
 .facts b{display:block;font:500 20px "Playfair Display",serif}
 .facts span{color:var(--mut);font-size:14px}
-@media(max-width:760px){.hero .in{grid-template-columns:minmax(0,1fr)}.hero .ph{justify-self:start;width:200px;order:-1}.hero .ph .cote{display:none}}
+@media(max-width:760px){.hero .in{grid-template-columns:minmax(0,1fr)}.hero .ph{grid-column:1;grid-row:auto;width:180px;order:-1}.hero h1{white-space:normal}.hero h1 span{display:inline}}
 .cv{display:inline-flex;align-items:center;gap:10px;background:var(--acc);color:#141518;text-decoration:none;font-weight:600;padding:12px 22px;border-radius:30px;min-height:44px}
 .cv:hover{filter:brightness(1.08)}
 .cv.ghost{background:none;color:var(--ink);border:1px solid #3a3b42}
@@ -179,8 +179,8 @@ body.lock{overflow:hidden}
 <nav><a href="index.html#pro" class="on">Projets</a><a href="a-propos.html">À propos de moi</a><a href="#contact">Contact</a></nav>
 </header><main><section class="hero">
  <div class="in">
-  <div><h1>Ingénieur mécanique, spécialisé en conception de produit</h1>
-  <p class="sub">J'aime concevoir des systèmes complexes et les suivre du prototype à l'industrialisation.</p>
+  <h1><span>Ingénieur mécanique,</span> <span>spécialisé en conception de produit</span></h1>
+  <div class="txt"><p class="sub">J'aime concevoir des systèmes complexes et les suivre du prototype à l'industrialisation.</p>
   <div class="actions"><a class="cv" href="cv-antoine-hauss.pdf" download>Télécharger mon CV (PDF)</a><a class="cv ghost" href="#pro">Voir les projets</a></div></div>
   <div class="ph"><figure class=""><img src="portrait.jpg" alt="" loading="lazy"></figure></div>
  </div>
