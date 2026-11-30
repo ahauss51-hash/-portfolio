@@ -163,7 +163,12 @@ html,body{overflow-x:clip}
 .exp{max-width:min(1400px,var(--w))}.exp li{grid-template-columns:minmax(0,clamp(200px,16vw,320px)) minmax(0,1fr)}
 .exp .org{font-size:clamp(20px,1.3vw,28px)}.exp .desc,.sk li{font-size:clamp(16px,.95vw,20px)}
 .cv{font-size:clamp(15px,.95vw,20px);padding:clamp(12px,.8vw,16px) clamp(20px,1.4vw,30px)}
-.top .brand{font-size:clamp(21px,1.2vw,28px)}.top nav a{font-size:clamp(15px,.85vw,19px)}
+.top{padding-top:clamp(18px,1.6vw,30px)!important;padding-bottom:clamp(18px,1.6vw,30px)!important}
+.top .brand{font-size:clamp(26px,2.1vw,44px);letter-spacing:-.005em}
+.top nav{gap:clamp(20px,2.2vw,44px)}
+.top nav a{font-size:clamp(17px,1.3vw,26px);padding:6px 0;border-bottom:2px solid transparent}
+.top nav a.on{border-bottom-color:var(--acc)}
+@media(max-width:600px){.top .brand{font-size:26px}.top nav a{font-size:17px}}
 /* compétences */
 .skills{max-width:1200px;margin:0 auto;padding:0 max(5vw,20px) clamp(56px,8vw,104px)}
 .skills h2{font-size:clamp(30px,3.6vw,48px);text-align:center;margin-bottom:32px}
