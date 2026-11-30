@@ -186,6 +186,16 @@ html,body{overflow-x:clip}
  .sheet .main{height:56vw;min-height:240px}
  .sheet .info{overflow:visible}
 }
+@media(max-width:860px){
+ .about{grid-template-columns:minmax(0,1fr)!important;row-gap:28px}
+ .about aside{max-width:340px;margin:0 auto;width:100%}
+ .about aside figure{max-width:260px;margin:0 auto}
+ .about blockquote{font-size:20px;text-align:center}
+ .about aside .cv{display:flex;justify-content:center;margin-left:auto;margin-right:auto;width:fit-content}
+ .exp{padding-left:22px}
+ .exp li{grid-template-columns:minmax(0,1fr)!important;gap:4px}
+ .exp li::before{left:-27px}
+}
 @media(prefers-reduced-motion:reduce){.sheet{animation:none}.card figure,.card .more{transition:none}}
 </style>
 </head>
